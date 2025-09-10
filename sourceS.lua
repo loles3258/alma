@@ -1781,7 +1781,7 @@ addCommandHandler({"setleader", "setgroupleader", "setplayerleader"}, function(c
                             if player then
                             
                                 groupList[group].members[player][3] = state == 1
-                                playerGroups[targetPlayer][group].isLeader = 1
+                                playerGroups[targetPlayer][group].isLeader = state
                                 dbExec(connection, "UPDATE groupmembers SET isLeader = ? WHERE groupPrefix = ? AND characterId = ?", state, group, getElementData(targetPlayer, "char.ID"))
 
                                 local groupMembers = getGroupMembers(group)
